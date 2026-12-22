@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102c4a" />
+    <title>AIxWARE 智造探索島</title>
+    <meta name="description" content="一場 90 秒的智慧製造 AI 導入任務。" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="island.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="AIxWARE 智造探索島首頁">
+          <span class="brand-mark">AI<span>×</span>W</span>
+          <span>AIxWARE</span>
+        </a>
+        <div class="mission-meter" aria-label="任務進度">
+          <span>導入進度</span>
+          <div class="meter"><i id="meterFill"></i></div>
+          <b id="meterLabel">0 / 3</b>
+        </div>
+        <button class="sound-button" id="restartButton" type="button">↻ 重新探索</button>
+      </header>
+
+      <section class="hero" id="top">
+        <p class="eyebrow">SMART MANUFACTURING QUEST · 90 SECONDS</p>
+        <h1>打造你的<br><em>AI 智造島</em></h1>
+        <p class="hero-copy">一座工廠、一組真實挑戰、三個 AI 決策。選擇從哪裡開始，看看 AIxWARE 能如何讓製造現場更聰明。</p>
+        <button class="start-button" id="startButton" type="button">開始任務 <span>✦</span></button>
+      </section>
+
+      <section class="world" id="islandWorld" aria-label="AIxWARE 智造島地圖">
+        <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="cloud cloud-c"></div>
+        <div class="sun"></div>
+        <div class="wave wave-one"></div><div class="wave wave-two"></div>
+        <div class="island-map" id="islandMap">
+          <article class="island island-data unlocked" data-id="data" tabindex="0" role="button" aria-label="資料燈塔島">
+            <span class="island-number">01</span><span class="island-icon">⌁</span>
+            <h2>資料燈塔島</h2><p>看懂現場</p><span class="building lighthouse"></span>
+          </article>
+          <article class="island island-quality locked" data-id="quality" tabindex="0" role="button" aria-label="品質守護島">
+            <span class="island-number">02</span><span class="island-icon">◈</span>
+            <h2>品質守護島</h2><p>辨識異常</p><span class="building factory"></span><span class="lock">🔒</span>
+          </article>
+          <article class="island island-energy locked" data-id="energy" tabindex="0" role="button" aria-label="永續能量島">
+            <span class="island-number">03</span><span class="island-icon">✦</span>
+            <h2>永續能量島</h2><p>最佳化決策</p><span class="building windmill"></span><span class="lock">🔒</span>
+          </article>
+          <div class="bridge bridge-one"></div><div class="bridge bridge-two"></div>
+        </div>
+        <p class="map-hint">點選發亮的小島，展開你的第一個任務</p>
+      </section>
+
+      <section class="legend" aria-label="遊戲說明">
+        <span><i class="legend-dot teal"></i>可探索</span><span><i class="legend-dot coral"></i>完成任務</span><span><i class="legend-dot navy"></i>AI 導入路徑</span>
+      </section>
+    </main>
+
+    <aside class="mission-panel" id="missionPanel" aria-live="polite" aria-hidden="true">
+      <button class="close-panel" id="closePanel" type="button" aria-label="關閉任務">×</button>
+      <p class="panel-kicker" id="panelNumber">MISSION 01</p>
+      <span class="panel-icon" id="panelIcon">⌁</span>
+      <h2 id="panelTitle">資料燈塔島</h2>
+      <p class="panel-lead" id="panelLead"></p>
+      <div class="scenario"><span>現場挑戰</span><p id="panelScenario"></p></div>
+      <p class="question" id="panelQuestion"></p>
+      <div class="choices" id="choices"></div>
+      <p class="feedback" id="feedback"></p>
+    </aside>
+
+    <section class="complete-card" id="completeCard" aria-hidden="true">
+      <div class="complete-shine"></div>
+      <p class="eyebrow">MISSION COMPLETE</p>
+      <span class="complete-icon">✦</span>
+      <h2>你的 AI 智造島<br>已成功啟航！</h2>
+      <p>你選擇的路徑：<strong id="pathText"></strong></p>
+      <div class="blueprint" id="blueprint"></div>
+      <p class="complete-copy">AIxWARE 協助企業從資料整合、AI 應用到營運決策，讓每一步導入都可落地、可擴充。</p>
+      <button class="start-button dark" id="playAgain" type="button">再玩一次</button>
+      <p class="booth-note">到 AIxWARE 攤位，和我們聊聊你的工廠下一步。</p>
+    </section>
+
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+    <script type="module" src="island.js"></script>
+  </body>
+</html>
