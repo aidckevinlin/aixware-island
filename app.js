@@ -1,17 +1,31 @@
-const missions = {
-  data: { number: '01', icon: '⌁', title: '資料燈塔島', lead: 'AI 導入的第一步，不是買模型，而是讓現場資料說話。', scenario: '產線機台、MES 與人工紀錄各自獨立，主管每天仍靠 Excel 拼湊昨天的產能。', question: '你會優先做哪一件事？', answers: ['建立即時資料看板，串連設備、製程與品質訊號', '直接導入生成式 AI，請它幫忙寫每日報表', '要求每位同仁每天多填一份巡檢表'], correct: 0, done: '資料基座已點亮！AIxWARE 把分散訊號整理成可行動的洞察。', tag: '資料整合' },
-  quality: { number: '02', icon: '◈', title: '品質守護島', lead: '讓 AI 成為經驗豐富、永不疲倦的現場夥伴。', scenario: '精密零件表面瑕疵細小又多變，人工目檢速度跟不上產線，漏檢成本很高。', question: '最適合的 AI 應用是？', answers: ['以影像辨識即時偵測瑕疵，將結果回饋製程', '只在出貨前抽檢，降低現場工作量', '收集更多紙本照片，月底再集中判讀'], correct: 0, done: '品質哨兵已上線！異常被更早發現，也讓經驗能被複製。', tag: '智慧品檢' },
-  energy: { number: '03', icon: '✦', title: '永續能量島', lead: '當資料與 AI 連起來，最佳化可以每天發生。', scenario: '尖峰用電與空壓系統耗能居高不下，但產量、設備狀態與能源資料從未一起分析。', question: '你的下一步會是？', answers: ['用預測模型找出能耗關鍵因子，提出排程與節能建議', '全面關閉設備，從今天起壓低電費', '等到年度盤查時，再回頭估算能源問題'], correct: 0, done: '永續引擎已啟動！AI 協助把每度電用在最有價值的地方。', tag: '智慧決策' }
+const missions = [
+  { icon: '◎', title: '良率與品質', lead: '先找出最讓你在意的製造結果。', scenario: '請以目前最常發生、也最影響營運的情況作答。', question: '你的工廠最急迫的痛點是？', answers: [
+    ['產品良率低、重工或報廢偏高', 'aoi'], ['設備突發停機，影響交期', 'predict'], ['急單與插單頻繁，排程總是重來', 'schedule'], ['能源成本高，難掌握耗能原因', 'energy'] ] },
+  { icon: '◈', title: '現場如何發現問題？', lead: '辨識方式決定最適合的 AI 技術路徑。', scenario: '想想問題通常在哪一個環節才被發現。', question: '品質或異常目前主要怎麼被發現？', answers: [
+    ['大量依賴人眼檢測，判定標準不易一致', 'aoi'], ['靠老師傅聽聲音、看數據或巡檢經驗', 'predict'], ['等到成品檢驗或客訴才知道', 'aoi'], ['機台有警報，但缺少原因與預警分析', 'predict'] ] },
+  { icon: '⌁', title: '資料現況', lead: '了解可用資料，才能讓第一個專案更快落地。', scenario: '不需要資料完美；請選最接近現況的描述。', question: '現場資料目前的樣子是？', answers: [
+    ['已有產品影像或可加裝相機蒐集影像', 'aoi'], ['已有機台感測、稼動或維修紀錄', 'predict'], ['MES／ERP 有訂單、工時、庫存等資料', 'schedule'], ['有電表、空壓或能源管理資料', 'energy'] ] },
+  { icon: '↻', title: '影響範圍', lead: '選擇最常造成等待、損失或壓力的場景。', scenario: '從下列情況中挑出最符合現場的一項。', question: '哪種狀況最常拖慢你的產線？', answers: [
+    ['瑕疵判讀慢，產線要等人員確認', 'aoi'], ['故障來得突然，維修與備料來不及', 'predict'], ['人員花許多時間人工排程、追料與催交期', 'schedule'], ['尖離峰或空壓設備運轉方式難以最佳化', 'energy'] ] },
+  { icon: '✦', title: '優先目標', lead: '好的第一個 AI 專案，要能清楚量化成果。', scenario: '請選擇未來 3 到 6 個月最希望改善的 KPI。', question: '你最想優先看到哪個成果？', answers: [
+    ['降低漏檢、報廢與客訴', 'aoi'], ['降低非預期停機與維修成本', 'predict'], ['提升準時交貨與設備稼動率', 'schedule'], ['降低單位產品能耗與電費', 'energy'] ] },
+  { icon: '⚑', title: '導入起點', lead: '最後一步，選出最容易開始驗證的場域。', scenario: '從一條產線、一台設備或一個明確流程開始，最容易做出 PoC 成果。', question: '目前最適合當作試點的是？', answers: [
+    ['有固定缺陷類型、檢測量大的產品工站', 'aoi'], ['一台關鍵瓶頸設備或常故障設備', 'predict'], ['一組常變動的訂單與產線排程流程', 'schedule'], ['一套高耗能的空壓、空調或設備系統', 'energy'] ] }
+];
+
+const recommendations = {
+  aoi: { island: 'AOI 瑕疵檢測島', icon: '◈', tag: 'AI 視覺品檢', copy: '你的回答顯示：品質與人工檢測是最值得優先處理的關卡。建議先在單一高檢測量工站導入 AOI，建立瑕疵影像、判定規則與製程回饋閉環。', steps: ['選定一個高頻檢測工站', '蒐集正常品與瑕疵品影像', '以漏檢率、判定時間驗證 PoC'] },
+  predict: { island: '設備預知保養島', icon: '♥', tag: '設備預警', copy: '你的回答集中在設備異常與非預期停機。建議從一台關鍵設備的感測、警報及維修資料開始，建立故障預警與維護建議。', steps: ['鎖定一台瓶頸設備', '整理感測與維修紀錄', '以停機時數驗證 PoC'] },
+  schedule: { island: '智慧排程島', icon: '↻', tag: 'AI 智慧排程', copy: '你的主要瓶頸在交期、插單與資源協調。建議先串接訂單、產能與工時資料，讓 AI 產生可比較的排程方案。', steps: ['選擇一個產品族群或產線', '整理訂單、工時與設備限制', '以準交率與換線時間驗證 PoC'] },
+  energy: { island: '能源最佳化島', icon: '✦', tag: 'AI 能源管理', copy: '你的現場最適合從能源資料找出立即可改善的地方。建議先鎖定空壓、空調或高耗能設備，找出耗能與產能的關聯。', steps: ['選定一套高耗能系統', '串接電表、運轉與產量資料', '以單位產品能耗驗證 PoC'] }
 };
 
-const state = { completed: [], tags: [] };
+const state = { index: 0, busy: false, scores: { aoi: 0, predict: 0, schedule: 0, energy: 0 }, selections: [] };
 const panel = document.querySelector('#missionPanel');
 const feedback = document.querySelector('#feedback');
-let currentId = 'data';
-
-function renderMission(id) {
-  const mission = missions[id]; currentId = id;
-  document.querySelector('#panelNumber').textContent = `MISSION ${mission.number}`;
+function renderMission() {
+  const mission = missions[state.index];
+  document.querySelector('#panelNumber').textContent = `痛點診斷 ${String(state.index + 1).padStart(2, '0')} / 06`;
   document.querySelector('#panelIcon').textContent = mission.icon;
   document.querySelector('#panelTitle').textContent = mission.title;
   document.querySelector('#panelLead').textContent = mission.lead;
@@ -28,39 +42,40 @@ function renderMission(id) {
 }
 
 function chooseAnswer(index, button) {
-  const mission = missions[currentId];
-  if (state.completed.includes(currentId)) return;
-  if (index !== mission.correct) {
-    button.classList.add('wrong'); feedback.textContent = '再想想：好的 AI 導入要能直接改善現場決策。'; return;
-  }
+  if (state.busy) return;
+  state.busy = true;
+  const mission = missions[state.index];
+  const [answer, key] = mission.answers[index];
   button.classList.add('correct');
   panel.querySelectorAll('.choice').forEach(choice => choice.disabled = true);
-  feedback.textContent = mission.done;
-  state.completed.push(currentId); state.tags.push(mission.tag); updateWorld(currentId);
-  setTimeout(() => { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); if (state.completed.length === 3) showComplete(); }, 1400);
+  feedback.textContent = '已記錄，正在整理你的 AI 導入路徑…';
+  state.scores[key] += state.index === 0 ? 2 : 1; state.selections.push(answer); updateWorld();
+  setTimeout(() => { if (state.index === missions.length - 1) { panel.classList.remove('open'); showComplete(); } else { state.index += 1; state.busy = false; renderMission(); } }, 520);
 }
 
-function updateWorld(id) {
-  const island = document.querySelector(`[data-id="${id}"]`); island.classList.remove('unlocked'); island.classList.add('done'); island.querySelector('.lock')?.remove();
-  const order = ['data', 'quality', 'energy']; const next = order[order.indexOf(id) + 1];
-  if (next) { const nextIsland = document.querySelector(`[data-id="${next}"]`); nextIsland.classList.remove('locked'); nextIsland.classList.add('unlocked'); nextIsland.querySelector('.lock')?.remove(); }
-  document.querySelector('#meterFill').style.width = `${state.completed.length / 3 * 100}%`;
-  document.querySelector('#meterLabel').textContent = `${state.completed.length} / 3`;
-  document.querySelector('.map-hint').textContent = next ? `新的島嶼已亮起：探索「${missions[next].title}」` : '所有島嶼已點亮，正在生成你的 AI 導入藍圖…';
+function updateWorld() {
+  const done = state.index + 1;
+  document.querySelector('#meterFill').style.width = `${done / missions.length * 100}%`;
+  document.querySelector('#meterLabel').textContent = `${done} / 6`;
+  document.querySelector('.map-hint').textContent = done < 6 ? `已完成第 ${done} 關，下一關：${missions[done].title}` : '診斷完成，正在生成你的 AI 導入建議…';
 }
 
 function showComplete() {
-  document.querySelector('#pathText').textContent = state.tags.join(' → ');
-  document.querySelector('#blueprint').innerHTML = state.tags.map(tag => `<span>${tag}</span>`).join('');
+  const key = Object.keys(state.scores).sort((a, b) => state.scores[b] - state.scores[a])[0];
+  const result = recommendations[key];
+  document.querySelector('.complete-card h2').innerHTML = `${result.icon} 你的第一站是<br>${result.island}`;
+  document.querySelector('#pathText').textContent = result.tag;
+  document.querySelector('#blueprint').innerHTML = result.steps.map(step => `<span>${step}</span>`).join('');
+  document.querySelector('#completeCopy').textContent = result.copy;
   document.querySelector('#completeCard').classList.add('show'); document.querySelector('#completeCard').setAttribute('aria-hidden', 'false');
 }
 function resetGame() { window.location.hash = ''; window.location.reload(); }
 
 document.querySelectorAll('.island').forEach(island => {
-  const open = () => { if (!island.classList.contains('locked') && !island.classList.contains('done')) renderMission(island.dataset.id); };
+  const open = () => { if (!state.busy && !document.querySelector('#completeCard').classList.contains('show')) renderMission(); };
   island.addEventListener('click', open); island.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
 });
-document.querySelector('#startButton').addEventListener('click', () => { document.querySelector('#islandWorld').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => renderMission('data'), 520); });
+document.querySelector('#startButton').addEventListener('click', () => { document.querySelector('#islandWorld').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(renderMission, 520); });
 document.querySelector('#closePanel').addEventListener('click', () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); });
 document.querySelector('#restartButton').addEventListener('click', resetGame);
 document.querySelector('#playAgain').addEventListener('click', resetGame);

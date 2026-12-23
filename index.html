@@ -19,16 +19,16 @@
         <div class="mission-meter" aria-label="任務進度">
           <span>導入進度</span>
           <div class="meter"><i id="meterFill"></i></div>
-          <b id="meterLabel">0 / 3</b>
+          <b id="meterLabel">0 / 6</b>
         </div>
         <button class="sound-button" id="restartButton" type="button">↻ 重新探索</button>
       </header>
 
       <section class="hero" id="top">
-        <p class="eyebrow">SMART MANUFACTURING QUEST · 90 SECONDS</p>
+        <p class="eyebrow">SMART MANUFACTURING DIAGNOSIS · 2 MINUTES</p>
         <h1>打造你的<br><em>AI 智造島</em></h1>
-        <p class="hero-copy">一座工廠、一組真實挑戰、三個 AI 決策。選擇從哪裡開始，看看 AIxWARE 能如何讓製造現場更聰明。</p>
-        <button class="start-button" id="startButton" type="button">開始任務 <span>✦</span></button>
+        <p class="hero-copy">從工廠現場的痛點出發，完成六個簡短選擇，找出現在最值得優先導入的 AI 應用。</p>
+        <button class="start-button" id="startButton" type="button">開始診斷 <span>✦</span></button>
       </section>
 
       <section class="world" id="islandWorld" aria-label="AIxWARE 智造島地圖">
@@ -54,13 +54,13 @@
       </section>
 
       <section class="legend" aria-label="遊戲說明">
-        <span><i class="legend-dot teal"></i>可探索</span><span><i class="legend-dot coral"></i>完成任務</span><span><i class="legend-dot navy"></i>AI 導入路徑</span>
+        <span><i class="legend-dot teal"></i>6 個痛點關卡</span><span><i class="legend-dot coral"></i>量身推薦 AI 應用</span><span><i class="legend-dot navy"></i>約 2 分鐘完成</span>
       </section>
     </main>
 
     <aside class="mission-panel" id="missionPanel" aria-live="polite" aria-hidden="true">
       <button class="close-panel" id="closePanel" type="button" aria-label="關閉任務">×</button>
-      <p class="panel-kicker" id="panelNumber">MISSION 01</p>
+      <p class="panel-kicker" id="panelNumber">痛點診斷 01 / 06</p>
       <span class="panel-icon" id="panelIcon">⌁</span>
       <h2 id="panelTitle">資料燈塔島</h2>
       <p class="panel-lead" id="panelLead"></p>
@@ -77,12 +77,11 @@
       <h2>你的 AI 智造島<br>已成功啟航！</h2>
       <p>你選擇的路徑：<strong id="pathText"></strong></p>
       <div class="blueprint" id="blueprint"></div>
-      <p class="complete-copy">AIxWARE 協助企業從資料整合、AI 應用到營運決策，讓每一步導入都可落地、可擴充。</p>
+      <p class="complete-copy" id="completeCopy">AIxWARE 可從場域盤點、資料串接、PoC 驗證到擴廠部署，陪你把第一個 AI 專案做出可量化成果。</p>
       <button class="start-button dark" id="playAgain" type="button">再玩一次</button>
       <p class="booth-note">到 AIxWARE 攤位，和我們聊聊你的工廠下一步。</p>
     </section>
 
-    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
-    <script type="module" src="island.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>
